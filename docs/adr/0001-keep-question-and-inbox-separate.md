@@ -1,0 +1,3 @@
+# Keep Question and Inbox as separate journal protocols
+
+**Questions** are slug-addressed (`Q0042-postgres-choice.md`); **Inbox messages** are timestamp-addressed (`2026-05-28T12:00:00Z-alice-bob.md`). We keep them as distinct journal-file types so other journal files — especially **Decisions** — can cite a Question by stable, semantic ID (`Q0042` carries meaning; an ISO timestamp does not). Merging into one protocol would either lose citeability or require adding slugs to Inbox messages, which is reinventing Questions. The visible cost is two protocols where one might appear sufficient; the avoided cost is breaking the cite-by-slug pattern Decisions rely on.

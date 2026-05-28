@@ -1,0 +1,5 @@
+# Strict schema parsing for journal files, detection-only
+
+Journal files (claim, decision, question, inbox) have parseable header schemas, validated by `rebuild-hub.mjs` via a single `journal-format.mjs` module. We picked strict parsing over the previous loose regex (`/Status:\s*open/i.test(body)`) because **Agents** are the primary readers; a regex over prose fails silent when a header field drifts (`Status:` → `State:`, or a template change), mis-routing work without surfacing the bug. Strict parse + per-type validation surfaces drift as a warning row in HUB.md.
+
+**Validation is detection-only.** It runs at rollup time and does not gate writes. Agents hand-craft journal files by following template patterns — templates are the protocol. The helper exists to catch errors after the fact, not prevent them at the source. Forcing agents to call a Node helper to write markdown would fight the grain of how LLM agents work (they already write files directly; adding a runtime dependency on a Node module to write a four-line markdown file is bad ergonomics for the actual writers).

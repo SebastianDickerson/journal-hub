@@ -1,0 +1,3 @@
+# Wave contracts live in wave prompts, not in components.json
+
+A **Component** is a stable identity in `state/components.json` used across a project's lifecycle. A **Wave contract** — what one wave's agent must hand off to peers or downstream waves — is wave-scoped: the same Component may provide different things in wave 1a (a type definition) vs wave 2 (wired endpoints). Pinning contracts to Components mixes two lifecycles into one file. Wave prompts at `hub/prompts/wave-<id>.md` are already the natural wave-scoped artifact and accommodate prose context (ADR references, design notes, invariants) that a JSON `provides: [...]` array would compress out. Components.json stays small and identity-focused; wave prompts carry the handoff specs.

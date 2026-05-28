@@ -1,13 +1,17 @@
-# Decision: <short title>
-Date: <ISO-8601 UTC>
-Author: <agent-id>
-Status: accepted
+# Decision: Short title
+
+date: 2026-05-28T12:00:00Z
+author: example-agent
+status: accepted
+affects: component-a, component-b
 
 ## Context
-<why this came up — what forces or constraints>
+Why this came up — what forces or constraints.
 
 ## Decision
-<what was chosen>
+What was chosen.
 
 ## Consequences
-<what follows, tradeoffs, what this rules out>
+What follows, tradeoffs, what this rules out.
+
+> _Note: `affects:` is optional. Omit the line entirely for decisions that bind all components._
